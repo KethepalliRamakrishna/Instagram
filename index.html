@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram_webpage</title>
+    <link rel="stylesheet" href="/CYNOHUB PROJECTS/Instagram/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css" integrity="sha512-5Hs3dF2AEPkpNAR7UiOHba+lRSJNeM2ECkwxUIxC1Q/FLycGTbNapWXB4tP889k5T5Ju8fs4b1P5z/iB4nMfSQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+    
+    <section class="header">
+        <div class="left">
+            <i class="fa-solid fa-arrow-left"></i>
+            <h4 class="profileName" >Cynohub</h4>
+        </div>
+        <div class="right">
+            <i class="fa-regular fa-bell"></i> 
+            <i class="fa-solid fa-ellipsis-vertical"></i> 
+        </div>   
+         
+    </section>
+        <section class="profileInformation">
+            <img class="profilePicture" alt="">
+            <div class="profilestate">
+                <div class="stat">
+                    <h4 class="posts" >82</h4>
+                    <span>Posts</span>
+                </div>
+
+                <div class="stat">
+                    <h4 class="followers" >5,573</h4>
+                    <span>Followers</span>
+                </div>
+
+                <div class="stat">
+                    <h4>2</h4>
+                    <span>Following</span>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="bioName">
+            <h4>Cynohub || B.tech Learning App</h4>
+            <span>Education</span>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloribus quidem impedit placeat, quam praesentium officia reprehenderit consectetur autem quod sint possimus accusantium blanditiis doloremque tempora nesciunt nobis? Atque, eaque sint.</p>
+            <a href="https://play.google.com/store/search?q=cynohub&c=apps&hl=en-IN">https://play.google.com/store/search?q=cynohub&c=apps&hl=en-IN</a>
+        </section>
+
+        <section class="highlits">
+            <div class="story">
+                <img src="https://picsum.photos/81" alt="">
+                <h4>Heading</h4>
+            </div>
+
+            <div class="story">
+                <img src="https://picsum.photos/82" alt="">
+                <h4>Heading</h4>
+            </div>
+
+            <div class="story">
+                <img src="https://picsum.photos/83" alt="">
+                <h4>Heading</h4>
+            </div>
+
+            <div class="story">
+                <img src="https://picsum.photos/84" alt="">
+                <h4>Heading</h4>
+            </div>
+
+            <div class="story">
+                <img src="https://picsum.photos/85" alt="">
+                <h4>Heading</h4>
+            </div>
+        </section>
+
+        <section class="uploadPost">
+            
+        </section>
+    
+</body>
+
+<script>
+    
+    var random=Math.floor (Math.random() * 11 + 1)
+    document.querySelector('.posts').innerHTML=random
+    document.querySelector('.followers').innerHTML=Math.floor(Math.random() * 10000 + 1000)
+    fetch('https://randomuser.me/api/').then(response=>{
+        response.json().then(data=>{
+            let user=data.results[0];
+            document.querySelector('.profileName').innerHTML=user.name.first;
+            document.querySelector('.bioName').innerHTML=user.name.first+''+user.name.last;
+            document.querySelector('.profilePicture').src=user.picture.medium;
+            for(i=0; i<random; i++){
+                let img=document.createElement('img')
+            img.src="https://picsum.photos/8" + i;
+            document.querySelector('.uploadPost').append(img);
+            }
+            
+        })
+    })
+
+</script>
+</html>
